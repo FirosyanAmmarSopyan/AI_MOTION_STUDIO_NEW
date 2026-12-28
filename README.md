@@ -1,4 +1,4 @@
-# `/explainer-3d` — AI Motion Studio 3D (v4.1)
+# `/explainer-3d` — AI Motion Studio 3D (v4.2)
 
 Skill kustom **Google Antigravity** untuk memproduksi **video explainer 3D lengkap "terima jadi"** dari satu prompt topik:
 
@@ -114,6 +114,18 @@ Cukup ketik `/explainer-3d` diikuti topik video yang diinginkan. Contoh:
 
 Hasil video akan dibuat di folder workspace aktif lengkap dengan `<topik>.mp4`, `poster.jpg`, `thumbnail.jpg`, `subtitles_id.srt`, `TREATMENT.md`, `FACTS.md`, `CREDITS`, `build.sh`, `model/*.sculta`, dan `assets/scene.glb`.
 
+### Kata Kunci Kualitas Visual (18 Visual Directives — v4.2)
+
+Kamu bisa menambahkan satu/beberapa kata kunci ini di akhir prompt `/explainer-3d`, atau cukup ketik **`full-cgi`** / **`ultra-render`**:
+
+> `Detailed Geometry` · `PBR Materials` · `Global Illumination` · `Wet Reflections` · `Volumetric Light` · `Depth of Field` · `Emissive + Bloom` · `Color Grading` · `Procedural Noise` · `Bump Mapping` · `Roughness Map` · `Ambient Occlusion` · `Directional Shadow` · `Subsurface Scattering` · `Planar Reflection` · `Fresnel Rim` · `Distance Fog` · `ACES Tone Mapping`
+
+Contoh:
+```text
+/explainer-3d buatkan video cara kerja terowongan bawah laut saat hujan malam, full-cgi Wet Reflections Volumetric Light Distance Fog
+```
+Resep teknis lengkap tiap efek ada di `references/visual-quality-keywords.md`.
+
 ---
 
 ## Cara Sinkronisasi Antar PC (Update & Self-Tuning)
@@ -146,6 +158,7 @@ explainer-3d/
 │   ├── sculta-real-mechanisms.md          # Blueprint 6 mekanisme nyata (anti-placeholder)
 │   ├── sculta-3d-cutaway-guide.md         # Teknik belah _back/_front, pivot & inspeksi GLB
 │   ├── lemo-styles-catalog.md             # Katalog 100+ gaya Lemo-Opuscar & resep post.js
+│   ├── visual-quality-keywords.md         # 18 kata kunci kualitas CGI & resep deterministik
 │   ├── styles-and-threejs-guide.md        # Material PBR, efek fisika 3D & kamera multi-shot
 │   ├── character-rig-and-animation.md     # Wajah kartun 4-lapisan & animasi luwes
 │   ├── kinetic-captions-guide.md          # Micro-chunk 3–5 kata beranimasi & SFX kata kunci
@@ -164,3 +177,4 @@ explainer-3d/
 - **v3.0** — *Self-tuning loop*, animasi luwes *anti idle slop*, *kinetic short-chunk captions*, & SFX padat.
 - **v4.0** — 6 blueprint mekanisme nyata Sculta (anti kotak/oval polos), katalog gaya Lemo-Opuscar + `core/three/post.js` (SSAA 2×, GTAO, HDRI), & inspeksi *close-up* per subsistem.
 - **v4.1** — Layar & narasi bersih (bebas teks *"Model Ilustrasi 3D"*, *"Sculta"*, *"Lemo"*), penutup CTA channel (*follow & cek konten lainnya*), dan **100% path portabel antar PC**.
+- **v4.2** — Menambahkan **18 kata kunci kualitas visual CGI** (`full-cgi` / `ultra-render`) lengkap dengan resep deterministik *procedural noise*, *bump/roughness map*, *wet/planar reflection*, *volumetric light*, *SSS*, *Fresnel rim*, *distance fog*, *color grading*, dan *ACES tone mapping*.

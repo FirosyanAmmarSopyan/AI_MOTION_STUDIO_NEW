@@ -81,3 +81,11 @@
   - **Layar & Narasi Bersih (v4.1):** **DILARANG** menampilkan teks *"Model Ilustrasi 3D"*, *"Sculta"*, *"Lemo"*, *"Lemo-Opuscar"*, *"Three.js"*, *"LemoLab"*, maupun *"Opus 5.5"* pada kartu judul, badge, poster, thumbnail, *end card*, maupun di naskah suara `lines.json`. Catatan teknis & status ilustrasi cukup disimpan di **`FACTS.md`** dan **`CREDITS`**.
   - **Penutup CTA Channel:** Tutup narasi dan *end card* secara hangat & singkat dengan ajakan **follow dan cek konten lainnya di channel ini** (`narrative-playbook.md` Bagian 5, `styles-and-threejs-guide.md` Bagian 4).
   - **Perluas Grep Check Tahap 8:** Periksa `src/`, `lines.json`, dan `index.html` agar bersih dari `LemoLab`, `Opus 5.5`, `Sculta`, `Lemo-Opuscar`, dan `Model Ilustrasi`.
+
+---
+
+## v4.2 — Kamus 18 Kata Kunci Kualitas Visual CGI (`visual-quality-keywords.md`)
+- **Permintaan User:** Menambahkan 18 kata kunci kualitas visual agar bisa dipanggil langsung saat membuat video (`Detailed Geometry`, `PBR Materials`, `Global Illumination`, `Wet Reflections`, `Volumetric Light`, `Depth of Field`, `Emissive + Bloom`, `Color Grading`, `Procedural Noise` / `Procedural Noice`, `Bump Mapping`, `Roughness Map`, `Ambient Occlusion`, `Directional Shadow`, `Subsurface Scattering`, `Planar Reflection`, `Fresnel Rim`, `Distance Fog`, `ACES Tone Mapping`).
+- **Perubahan yang Ditambahkan:**
+  - Buat **[references/visual-quality-keywords.md](./visual-quality-keywords.md)** berisi tabel pemetaan 18 kata kunci + pintasan `full-cgi` / `ultra-render`, serta resep kode deterministik (`makeProceduralMaps`, `applyFresnelAndSSS`, `makeVolumetricShaft`, `makeWetPlanarFloor` berbasis `Reflector` 512px, dan setup `ACESFilmicToneMapping` + `FogExp2` + `Color Grading`).
+  - Integrasikan referensi & pengecekan kata kunci visual ke `SKILL.md` (Tabel Directives, Tahap 4, Tahap 5), `styles-and-threejs-guide.md`, dan `README.md`.
