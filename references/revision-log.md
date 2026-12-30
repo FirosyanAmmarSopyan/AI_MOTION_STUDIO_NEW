@@ -51,6 +51,57 @@
 
 ---
 
+## v4.0 — Dari Proyek *Kapal Selam* (Realisme Mekanisme Sculta, Cutaway/Teardown Nyata, & Integrasi Katalog Gaya Lemo-Opuscar)
+- **Kritik User:**
+  1. Ballast tank tidak terlihat dan mekanismenya tidak seperti nyata.
+  2. Kemudi & sirip selam tidak terlihat seperti mekanisme kemudi sungguhan.
+  3. Cutaway dan *exploded teardown* kurang dalam dan kurang memperlihatkan cara kerja internal.
+  4. Periskop kurang nyata (terlalu sederhana, tanpa optik cermin & detail lensa/gagang).
+  5. Kubah sonar hanya terlihat seperti oval polos, padahal aslinya punya susunan transduser di dalam radome.
+  6. Objek pembuat oksigen dan objek lainnya masih kurang realistis/detail.
+  7. Harus lebih maksimal memanfaatkan kemampuan Sculta dan macam-macam gaya visual Lemo-Opuscar.
+- **Akar Masalah:**
+  - Subsistem mekanis dimodelkan secara pintas dengan 1–2 primitif polos (`box`/`cyl`/`sphere` oval) tanpa memanfaatkan `revolve`, `loft`, `extrude2d`, `pipe`, `gear`, `tube`, `arc_tube`, `radial`, `array`, `shell`, dan `bevel` di Sculta.
+  - Animasi *cutaway* terlalu jauh dari kamera dan tidak menggerakkan komponen fungsional di dalamnya (air, katup, aktuator hidraulik, pantulan sinar 45°, pulsa transduser, gelembung elektrolisis).
+  - Adegan Three.js melewati pipeline `core/three/post.js` (SSAA 2× + GTAO + DoF + Bloom selektif), HDRI studio, dan keragaman `STYLE.md` di pustaka Lemo-Opuscar.
+- **Aturan Baru yang Ditambahkan:**
+  - Buat **[references/sculta-real-mechanisms.md](./sculta-real-mechanisms.md)**: Larangan keras *placeholder primitive* (wajib 5–10 sub-komponen fungsional per subsistem utama), pustaka sintaks parametrik Sculta, 6 blueprint mekanisme nyata (tangki fluida/ballast, kemudi airfoil+aktuator, optik periskop 2 cermin 45°, kubah sonar cutaway + bola transduser `radial`, sel elektrolisis O2 + CO2 scrubber, mesin/reaktor/turbin/gearbox), standar *dual cutaway + exploded teardown*, dan gerbang inspeksi *close-up* tiap subsistem di Tahap 3 & Tahap 5.
+  - Buat **[references/lemo-styles-catalog.md](./lemo-styles-catalog.md)**: Matriks katalog gaya 3D & hybrid Lemo-Opuscar (`teardown`, `precise-mechanism`, `lowpoly-island`, `glass-product`, `security-xray`, `hologram-hud`, `isometric-picture-book`, `white-model`, `assembly-line-diagram`, `brick-toy`, `tilt-shift`, `cel-anime-80s`, `scifi-toon`, `dark-documentary`), aturan wajib membaca `STYLE.md` sebelum mulai, strategi *Multi-Style Hybrid* (narasi stylized + *cutaway/teardown* teknis), dan resep wajib `core/three/post.js` + HDRI.
+  - Perbarui `SKILL.md`, `references/sculta-3d-cutaway-guide.md`, dan `references/styles-and-threejs-guide.md` dengan gerbang **Anti-Toy / Mechanism Close-Up Verification** di Tahap 3 & Tahap 5.
+
+---
+
+## v4.1 — Layar & Narasi Bersih dari Teks Alat/Disclaimer + Penutup CTA Channel
+- **Kritik User:**
+  1. Kurangi/hilangkan teks *"Model Ilustrasi 3D"*, *"Sculta"*, maupun *"Lemo"* — nama alat perancangan video tidak boleh ditampilkan berupa teks di layar.
+  2. Di akhir video, jangan mengucapkan kalimat *"bentuk dan ukuran dalam video ini adalah model ilustrasi 3D"*.
+  3. Penutup video cukup mengajak **follow dan cek konten lainnya di channel ini**.
+- **Akar Masalah:** Aturan lama di `SKILL.md` dan `narrative-playbook.md` mewajibkan pencantuman *"Model ilustrasi"* di kartu judul dan kalimat penutup, serta template *end card* menampilkan kredit alat produksi (*Sculta + Lemo-Opuscar*).
+- **Aturan Baru yang Ditambahkan:**
+  - **Layar & Narasi Bersih (v4.1):** **DILARANG** menampilkan teks *"Model Ilustrasi 3D"*, *"Sculta"*, *"Lemo"*, *"Lemo-Opuscar"*, *"Three.js"*, *"LemoLab"*, maupun *"Opus 5.5"* pada kartu judul, badge, poster, thumbnail, *end card*, maupun di naskah suara `lines.json`. Catatan teknis & status ilustrasi cukup disimpan di **`FACTS.md`** dan **`CREDITS`**.
+  - **Penutup CTA Channel:** Tutup narasi dan *end card* secara hangat & singkat dengan ajakan **follow dan cek konten lainnya di channel ini** (`narrative-playbook.md` Bagian 5, `styles-and-threejs-guide.md` Bagian 4).
+  - **Perluas Grep Check Tahap 8:** Periksa `src/`, `lines.json`, dan `index.html` agar bersih dari `LemoLab`, `Opus 5.5`, `Sculta`, `Lemo-Opuscar`, dan `Model Ilustrasi`.
+
+---
+
+## v4.2 — Kamus 18 Kata Kunci Kualitas Visual CGI (`visual-quality-keywords.md`)
+- **Permintaan User:** Menambahkan 18 kata kunci kualitas visual agar bisa dipanggil langsung saat membuat video (`Detailed Geometry`, `PBR Materials`, `Global Illumination`, `Wet Reflections`, `Volumetric Light`, `Depth of Field`, `Emissive + Bloom`, `Color Grading`, `Procedural Noise` / `Procedural Noice`, `Bump Mapping`, `Roughness Map`, `Ambient Occlusion`, `Directional Shadow`, `Subsurface Scattering`, `Planar Reflection`, `Fresnel Rim`, `Distance Fog`, `ACES Tone Mapping`).
+- **Perubahan yang Ditambahkan:**
+  - Buat **[references/visual-quality-keywords.md](./visual-quality-keywords.md)** berisi tabel pemetaan 18 kata kunci + pintasan `full-cgi` / `ultra-render`, serta resep kode deterministik (`makeProceduralMaps`, `applyFresnelAndSSS`, `makeVolumetricShaft`, `makeWetPlanarFloor` berbasis `Reflector` 512px, dan setup `ACESFilmicToneMapping` + `FogExp2` + `Color Grading`).
+  - Integrasikan referensi & pengecekan kata kunci visual ke `SKILL.md` (Tabel Directives, Tahap 4, Tahap 5), `styles-and-threejs-guide.md`, dan `README.md`.
+
+---
+
+## v4.2 — Dari Revisi *Terowongan Jalan Raya* (2D Stickman Ekspresif + Kurva Bézier 2-Bone IK + Anti Idle Robotik)
+- **Kritik User:** Gerak karakter 3D masih terasa kaku seperti robot dengan terlalu banyak *idle* monoton; user meminta objek orang diubah menjadi **2D stickman** yang luwes namun **mimik wajah tetap sangat jelas terlihat**.
+- **Akar Masalah:** Pose karakter terlalu jarang berubah dan masih bertumpu pada `Math.sin(t)` repetitif, tulang lengan/kaki berupa silinder kaku tanpa 2-bone IK maupun lengkungan *squash-stretch* tulang belakang, dan tidak ada inspeksi *motion strip* beberapa frame berurutan sebelum render penuh.
+- **Aturan Baru yang Ditambahkan:**
+  - **Mode Karakter 2D Stickman Ekspresif (`references/character-rig-and-animation.md` Bagian 6):** gunakan modul `src/stickman2d.js` (lengan/kaki & tulang belakang kurva **Quadratic Bézier** dengan **2-bone IK**, *squash & stretch*, *follow-through* tertunda `head t-0.07`, `hat/hair t-0.11`, `hands t-0.08`, properti 2D di tangan IK, dan **wajah kartun vektor besar super-jelas** — mata 4 lapisan + *blink* + `^ ^` + `> <`, alis Bézier, mulut multi-state + gigi/lidah, *blush*, *sweat drop*, ikon `?`/`!`/`💡`).
+  - **Koreografi `ACTING_BEATS[]` Rapat (Anti Idle Robotik):** wajib **≥ 1 beat aksi baru tiap 1,2–2,5 detik** sepanjang video (hop, condong, menggali, tersentak mundur, mengelap keringat, menarik tuas, menunjuk, bersorak, melambai) — **bukan** pose diam bergoyang sinus!
+  - **Inspeksi *Motion Strip* 4 Frame Berurutan:** sebelum render penuh, wajib buat *strip* 4 frame berurutan (misal menggali & tersentak kaget) untuk memverifikasi keluwesan sendi secara nyata.
+
+---
+
 ## v4.3 — Dari *Andong Pocong* (Perbaikan Suara Jernih, Tekstur Jalan & Gaya Cel-Shaded)
 - **Kritik User:**
   1. Suara dubbing terdengar seperti radio pecah dan tidak jelas sama sekali.
@@ -93,46 +144,3 @@
   - **Vegetasi Tropis Padat & Realistis (Shared-Mesh Instancing):** Wajib hadirkan variasi tanaman nyata—pelepah kelapa berdaun menyirip (*pinnate leaflets*), pohon pisang/keladi berdaun lebar melengkung berbatang semu, pakis (*ferns*) berbatang lengkung + helai menyirip ramping (bukan quad mengambang!), pohon rindang bercabang + kanopi subdiv-3 organik, 400+ rumpun rumput + bunga liar tepi tangga, bukit hutan latar, serta ***exclusion zone*** di sekitar alas mesin/pompa agar daun tidak menembus objek utama.
   - **Kontras Pencahayaan, Serat Kayu Alami & Refleksi Tajam:** Hindari ambient terlalu terang yang mencuci bayangan dan hindari `ShaderNodeTexWave` berdistorsi tinggi pada dinding kayu (menimbulkan pola zig-zag kartun—gunakan *stretched* `ShaderNodeTexNoise` untuk serat kayu asli + panel belakang solid anti celah!). Gunakan matahari kuat bersudut sempit (`angle ≤ 1.0°`) untuk bayangan dedaunan tajam, `AgX - High Contrast`, dan diferensiasi kilau (`Coat`/`Metallic`/`Roughness`) pada air, logam, batu basah, dan kayu.
   - **Anti-Patung & Komposisi Bersih di Semua Babak (Khususnya Penutup):** Karakter **DILARANG** diam kaku di adegan akhir; wajib lakukan aksi hidup (memegang cangkir kopi mengepul dengan **kompensasi rotasi prop** agar selalu tegak vertikal, melambai dengan lengan membuka ke samping agar tidak menutupi wajah, tersenyum hangat, jempol mantap, geser berat badan, kedip, dan *torso twist*) dengan framing teras/latar terbuka yang menampilkan hasil kerja sistem (keran mengalir di jendela).
-
----
-
-## v4.0 — Dari Proyek *Kapal Selam* (Realisme Mekanisme Sculta, Cutaway/Teardown Nyata, & Integrasi Katalog Gaya Lemo-Opuscar)
-- **Kritik User:**
-  1. Ballast tank tidak terlihat dan mekanismenya tidak seperti nyata.
-  2. Kemudi & sirip selam tidak terlihat seperti mekanisme kemudi sungguhan.
-  3. Cutaway dan *exploded teardown* kurang dalam dan kurang memperlihatkan cara kerja internal.
-  4. Periskop kurang nyata (terlalu sederhana, tanpa optik cermin & detail lensa/gagang).
-  5. Kubah sonar hanya terlihat seperti oval polos, padahal aslinya punya susunan transduser di dalam radome.
-  6. Objek pembuat oksigen dan objek lainnya masih kurang realistis/detail.
-  7. Harus lebih maksimal memanfaatkan kemampuan Sculta dan macam-macam gaya visual Lemo-Opuscar.
-- **Akar Masalah:**
-  - Subsistem mekanis dimodelkan secara pintas dengan 1–2 primitif polos (`box`/`cyl`/`sphere` oval) tanpa memanfaatkan `revolve`, `loft`, `extrude2d`, `pipe`, `gear`, `tube`, `arc_tube`, `radial`, `array`, `shell`, dan `bevel` di Sculta.
-  - Animasi *cutaway* terlalu jauh dari kamera dan tidak menggerakkan komponen fungsional di dalamnya (air, katup, aktuator hidraulik, pantulan sinar 45°, pulsa transduser, gelembung elektrolisis).
-  - Adegan Three.js melewati pipeline `core/three/post.js` (SSAA 2× + GTAO + DoF + Bloom selektif), HDRI studio, dan keragaman `STYLE.md` di pustaka Lemo-Opuscar.
-- **Aturan Baru yang Ditambahkan:**
-  - Buat **[references/sculta-real-mechanisms.md](./sculta-real-mechanisms.md)**: Larangan keras *placeholder primitive* (wajib 5–10 sub-komponen fungsional per subsistem utama), pustaka sintaks parametrik Sculta, 6 blueprint mekanisme nyata (tangki fluida/ballast, kemudi airfoil+aktuator, optik periskop 2 cermin 45°, kubah sonar cutaway + bola transduser `radial`, sel elektrolisis O2 + CO2 scrubber, mesin/reaktor/turbin/gearbox), standar *dual cutaway + exploded teardown*, dan gerbang inspeksi *close-up* tiap subsistem di Tahap 3 & Tahap 5.
-  - Buat **[references/lemo-styles-catalog.md](./lemo-styles-catalog.md)**: Matriks katalog gaya 3D & hybrid Lemo-Opuscar (`teardown`, `precise-mechanism`, `lowpoly-island`, `glass-product`, `security-xray`, `hologram-hud`, `isometric-picture-book`, `white-model`, `assembly-line-diagram`, `brick-toy`, `tilt-shift`, `cel-anime-80s`, `scifi-toon`, `dark-documentary`), aturan wajib membaca `STYLE.md` sebelum mulai, strategi *Multi-Style Hybrid* (narasi stylized + *cutaway/teardown* teknis), dan resep wajib `core/three/post.js` + HDRI.
-  - Perbarui `SKILL.md`, `references/sculta-3d-cutaway-guide.md`, dan `references/styles-and-threejs-guide.md` dengan gerbang **Anti-Toy / Mechanism Close-Up Verification** di Tahap 3 & Tahap 5.
-
----
-
-## v4.1 — Layar & Narasi Bersih dari Teks Alat/Disclaimer + Penutup CTA Channel
-- **Kritik User:**
-  1. Kurangi/hilangkan teks *"Model Ilustrasi 3D"*, *"Sculta"*, maupun *"Lemo"* — nama alat perancangan video tidak boleh ditampilkan berupa teks di layar.
-  2. Di akhir video, jangan mengucapkan kalimat *"bentuk dan ukuran dalam video ini adalah model ilustrasi 3D"*.
-  3. Penutup video cukup mengajak **follow dan cek konten lainnya di channel ini**.
-- **Akar Masalah:** Aturan lama di `SKILL.md` dan `narrative-playbook.md` mewajibkan pencantuman *"Model ilustrasi"* di kartu judul dan kalimat penutup, serta template *end card* menampilkan kredit alat produksi (*Sculta + Lemo-Opuscar*).
-- **Aturan Baru yang Ditambahkan:**
-  - **Layar & Narasi Bersih (v4.1):** **DILARANG** menampilkan teks *"Model Ilustrasi 3D"*, *"Sculta"*, *"Lemo"*, *"Lemo-Opuscar"*, *"Three.js"*, *"LemoLab"*, maupun *"Opus 5.5"* pada kartu judul, badge, poster, thumbnail, *end card*, maupun di naskah suara `lines.json`. Catatan teknis & status ilustrasi cukup disimpan di **`FACTS.md`** dan **`CREDITS`**.
-  - **Penutup CTA Channel:** Tutup narasi dan *end card* secara hangat & singkat dengan ajakan **follow dan cek konten lainnya di channel ini** (`narrative-playbook.md` Bagian 5, `styles-and-threejs-guide.md` Bagian 4).
-  - **Perluas Grep Check Tahap 8:** Periksa `src/`, `lines.json`, dan `index.html` agar bersih dari `LemoLab`, `Opus 5.5`, `Sculta`, `Lemo-Opuscar`, dan `Model Ilustrasi`.
-
----
-
-## v4.2 — Dari Revisi *Terowongan Jalan Raya* (2D Stickman Ekspresif + Kurva Bézier 2-Bone IK + Anti Idle Robotik)
-- **Kritik User:** Gerak karakter 3D masih terasa kaku seperti robot dengan terlalu banyak *idle* monoton; user meminta objek orang diubah menjadi **2D stickman** yang luwes namun **mimik wajah tetap sangat jelas terlihat**.
-- **Akar Masalah:** Pose karakter terlalu jarang berubah dan masih bertumpu pada `Math.sin(t)` repetitif, tulang lengan/kaki berupa silinder kaku tanpa 2-bone IK maupun lengkungan *squash-stretch* tulang belakang, dan tidak ada inspeksi *motion strip* beberapa frame berurutan sebelum render penuh.
-- **Aturan Baru yang Ditambahkan:**
-  - **Mode Karakter 2D Stickman Ekspresif (`references/character-rig-and-animation.md` Bagian 6):** gunakan modul `src/stickman2d.js` (lengan/kaki & tulang belakang kurva **Quadratic Bézier** dengan **2-bone IK**, *squash & stretch*, *follow-through* tertunda `head t-0.07`, `hat/hair t-0.11`, `hands t-0.08`, properti 2D di tangan IK, dan **wajah kartun vektor besar super-jelas** — mata 4 lapisan + *blink* + `^ ^` + `> <`, alis Bézier, mulut multi-state + gigi/lidah, *blush*, *sweat drop*, ikon `?`/`!`/`💡`).
-  - **Koreografi `ACTING_BEATS[]` Rapat (Anti Idle Robotik):** wajib **≥ 1 beat aksi baru tiap 1,2–2,5 detik** sepanjang video (hop, condong, menggali, tersentak mundur, mengelap keringat, menarik tuas, menunjuk, bersorak, melambai) — **bukan** pose diam bergoyang sinus!
-  - **Inspeksi *Motion Strip* 4 Frame Berurutan:** sebelum render penuh, wajib buat *strip* 4 frame berurutan (misal menggali & tersentak kaget) untuk memverifikasi keluwesan sendi secara nyata.

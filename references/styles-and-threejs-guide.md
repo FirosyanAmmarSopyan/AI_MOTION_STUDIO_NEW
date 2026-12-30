@@ -1,6 +1,6 @@
 # Panduan Gaya Visual, Three.js, Efek Proses Internal & Overlay
 
-> **WAJIB BACA (v4.0 — Katalog Gaya Lemo & `post.js`):** Jangan membatasi diri pada *shading* Three.js polos! Baca **[lemo-styles-catalog.md](./lemo-styles-catalog.md)** untuk memilih & menggabungkan 100+ gaya resmi Lemo-Opuscar (`teardown`, `precise-mechanism`, `lowpoly-island`, `glass-product`, `security-xray`, `hologram-hud`, `isometric-picture-book`, `white-model`, `assembly-line-diagram`, dll.) serta resep wajib pipeline **`core/three/post.js` (SSAA 2× + GTAO + DoF + Bloom selektif) + HDRI**.
+> **WAJIB BACA (v4.2 — Katalog Gaya Lemo, `post.js` & 18 Kata Kunci Kualitas Visual):** Jangan membatasi diri pada *shading* Three.js polos! Baca **[lemo-styles-catalog.md](./lemo-styles-catalog.md)** untuk memilih & menggabungkan 100+ gaya resmi Lemo-Opuscar (`teardown`, `precise-mechanism`, `lowpoly-island`, `glass-product`, `security-xray`, `hologram-hud`, `isometric-picture-book`, `white-model`, `assembly-line-diagram`, dll.) serta **[visual-quality-keywords.md](./visual-quality-keywords.md)** untuk resep siap pakai 18 kata kunci CGI (`Detailed Geometry`, `PBR Materials`, `Global Illumination`, `Wet Reflections`, `Volumetric Light`, `Depth of Field`, `Emissive + Bloom`, `Color Grading`, `Procedural Noise`, `Bump Mapping`, `Roughness Map`, `Ambient Occlusion`, `Directional Shadow`, `Subsurface Scattering`, `Planar Reflection`, `Fresnel Rim`, `Distance Fog`, `ACES Tone Mapping`).
 
 ## 1. Arsitektur Halaman (`index.html` + `src/`)
 
