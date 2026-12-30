@@ -1,0 +1,23 @@
+[
+  {
+    "id": "v01",
+    "text": "Di pinggir jalan desa yang teduh, berdiri sebuah warung kayu sederhana lengkap dengan atap seng dan bangku panjang.",
+    "say": "Di pinggir jalan desa yang teduh, berdiri sebuah warung kayu sederhana lengkap dengan atap seng dan bangku panjang.",
+    "rate": "+16%",
+    "pitch": "+11Hz"
+  },
+  {
+    "id": "v02",
+    "text": "Mulai dari toples kerupuk, rentengan kopi, botol minuman, sampai galon dan tabung gas tertata rapi di dalamnya.",
+    "say": "Mulai dari toples kerupuk, rentengan kopi, botol minuman, sampai galon dan tabung gas tertata rapi di dalamnya.",
+    "rate": "+16%",
+    "pitch": "+10Hz"
+  },
+  {
+    "id": "v03",
+    "text": "Penjaganya siap melayani kapan saja! Follow dan cek konten tiga dimensi lainnya di channel ini!",
+    "say": "Penjaganya siap melayani kapan saja! Follow dan cek konten tiga dimensi lainnya di channel ini!",
+    "rate": "+17%",
+    "pitch": "+12Hz"
+  }
+]

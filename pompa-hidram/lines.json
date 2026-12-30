@@ -1,0 +1,51 @@
+[
+  {
+    "id": "v01",
+    "text": "Kalau rumah kamu di atas bukit, mau mandi aja harus gotong ember naik seratus lima puluh anak tangga dari sungai!",
+    "say": "Kalau rumah kamu di atas bukit, mau mandi aja harus gotong ember naik seratus lima puluh anak tangga dari sungai!",
+    "rate": "+16%",
+    "pitch": "+11Hz"
+  },
+  {
+    "id": "v02",
+    "text": "Kamu pasang pipa dari hulu sungai, eh airnya berhenti di anak tangga kedua karena nggak bisa naik lebih tinggi dari asalnya.",
+    "say": "Kamu pasang pipa dari hulu sungai, eh airnya berhenti di anak tangga kedua karena nggak bisa naik lebih tinggi dari asalnya.",
+    "rate": "+15%",
+    "pitch": "+10Hz"
+  },
+  {
+    "id": "v03",
+    "text": "Dibendung pakai batu naik ke tangga kedelapan. Pakai pompa listrik malah tagihannya jebol!",
+    "say": "Dibendung pakai batu naik ke tangga kedelapan. Pakai pompa listrik malah tagihannya jebol!",
+    "rate": "+16%",
+    "pitch": "+11Hz"
+  },
+  {
+    "id": "v04",
+    "text": "Makanya airnya dikasih ancang-ancang deras, ujungnya dipasang keran lalu ditutup mendadak. Airnya langsung muncrat tinggi!",
+    "say": "Makanya airnya dikasih ancang-ancang deras, ujungnya dipasang keran lalu ditutup mendadak. Airnya langsung muncrat tinggi!",
+    "rate": "+16%",
+    "pitch": "+11Hz"
+  },
+  {
+    "id": "v05",
+    "text": "Lubangnya kamu sambung ke pipa rumah dan pasang katup satu arah, supaya airnya bisa naik tapi nggak bisa balik turun.",
+    "say": "Lubangnya kamu sambung ke pipa rumah dan pasang katup satu arah, supaya airnya bisa naik tapi nggak bisa balik turun.",
+    "rate": "+15%",
+    "pitch": "+10Hz"
+  },
+  {
+    "id": "v06",
+    "text": "Kerannya diganti piringan besi otomatis yang bunyi tek tek tek, lalu tambah tabung udara biar aliran ke rumah jadi rata!",
+    "say": "Kerannya diganti piringan besi otomatis yang bunyi tek tek tek, lalu tambah tabung udara biar aliran ke rumah jadi rata!",
+    "rate": "+16%",
+    "pitch": "+11Hz"
+  },
+  {
+    "id": "v07",
+    "text": "Semalaman toren airnya terisi penuh tanpa listrik! Selamat, kamu udah bikin pompa hidram. Follow untuk video lainnya!",
+    "say": "Semalaman toren airnya terisi penuh tanpa listrik! Selamat, kamu udah bikin pompa hidram. Follow untuk video lainnya!",
+    "rate": "+17%",
+    "pitch": "+12Hz"
+  }
+]

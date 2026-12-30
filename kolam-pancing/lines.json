@@ -1,0 +1,51 @@
+[
+  {
+    "id": "v01",
+    "text": "Kalau kamu cuma gali lubang di halaman belakang terus diisi air, airnya bakal langsung meresap habis ke dalam tanah!",
+    "say": "Kalau kamu cuma gali lubang di halaman belakang terus diisi air, airnya bakal langsung meresap habis ke dalam tanah!",
+    "rate": "+16%",
+    "pitch": "+11Hz"
+  },
+  {
+    "id": "v02",
+    "text": "Makanya dinding dan dasarnya kamu lapisi terpal tebal atau beton kedap air, supaya airnya tertahan dan nggak bocor.",
+    "say": "Makanya dinding dan dasarnya kamu lapisi terpal tebal atau beton kedap air, supaya airnya tertahan dan nggak bocor.",
+    "rate": "+15%",
+    "pitch": "+10Hz"
+  },
+  {
+    "id": "v03",
+    "text": "Berhasil penuh! Eh, tapi beberapa hari kemudian airnya berubah keruh dan ikannya lemas kekurangan oksigen.",
+    "say": "Berhasil penuh! Eh, tapi beberapa hari kemudian airnya berubah keruh dan ikannya lemas kekurangan oksigen.",
+    "rate": "+14%",
+    "pitch": "+9Hz"
+  },
+  {
+    "id": "v04",
+    "text": "Jadi kamu pasang bak filter bertingkat isi batu zeolit dan ijuk, lalu dorong airnya pakai pompa sirkulasi biar berputar terus.",
+    "say": "Jadi kamu pasang bak filter bertingkat isi batu zeolit dan ijuk, lalu dorong airnya pakai pompa sirkulasi biar berputar terus.",
+    "rate": "+15%",
+    "pitch": "+10Hz"
+  },
+  {
+    "id": "v05",
+    "text": "Tambahkan juga batu aerator penghasil gelembung udara dan pipa pembuangan atas supaya kolam nggak meluap saat hujan deras.",
+    "say": "Tambahkan juga batu aerator penghasil gelembung udara dan pipa pembuangan atas supaya kolam nggak meluap saat hujan deras.",
+    "rate": "+15%",
+    "pitch": "+10Hz"
+  },
+  {
+    "id": "v06",
+    "text": "Terakhir, rapikan tepinya pakai batu alam, pasang saung bambu buat berteduh, lalu tebar ikan mas dan nila ke kolam.",
+    "say": "Terakhir, rapikan tepinya pakai batu alam, pasang saung bambu buat berteduh, lalu tebar ikan mas dan nila ke kolam.",
+    "rate": "+16%",
+    "pitch": "+11Hz"
+  },
+  {
+    "id": "v07",
+    "text": "Selamat, kolam pancingmu sudah jadi! Jangan lupa follow dan cek video cara bikin lainnya di channel ini!",
+    "say": "Selamat, kolam pancingmu sudah jadi! Jangan lupa follow dan cek video cara bikin lainnya di channel ini!",
+    "rate": "+17%",
+    "pitch": "+12Hz"
+  }
+]

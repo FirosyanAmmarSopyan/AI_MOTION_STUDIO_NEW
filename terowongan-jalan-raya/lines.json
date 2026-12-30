@@ -1,0 +1,100 @@
+[
+  {
+    "id": "v01",
+    "text": "Waktu kecil, kamu pasti pernah coba bikin terowongan di gundukan pasir pakai sekop mainan!",
+    "say": "Waktu kecil, kamu pasti pernah coba bikin terowongan di gundukan pasir pakai sekop mainan!",
+    "rate": "+16%",
+    "pitch": "+12Hz"
+  },
+  {
+    "id": "v02",
+    "text": "Tapi pas lubang makin dalam, pasir kering langsung ambrol karena butirannya longgar tanpa daya ikat!",
+    "say": "Tapi pas lubang makin dalam, pasir kering langsung ambrol karena butirannya longgar tanpa daya ikat!",
+    "rate": "+17%",
+    "pitch": "+12Hz"
+  },
+  {
+    "id": "v03",
+    "text": "Makanya disiram sedikit air biar butirannya saling menempel. Berhasil tembus! Eh, tapi ditekan sedikit atau mulai kering, atapnya tetap runtuh.",
+    "say": "Makanya disiram sedikit air biar butirannya saling menempel. Berhasil tembus! Eh, tapi ditekan sedikit atau mulai kering, atapnya tetap runtuh.",
+    "rate": "+15%",
+    "pitch": "+10Hz"
+  },
+  {
+    "id": "v04",
+    "text": "Supaya kuat menahan berat tanah, kamu pasang penyangga lengkung kayu. Bentuk lengkung mengalirkan beban dari atas ke samping pondasi!",
+    "say": "Supaya kuat menahan berat tanah, kamu pasang penyangga lengkung kayu. Bentuk lengkung mengalirkan beban dari atas ke samping pondasi!",
+    "rate": "+14%",
+    "pitch": "+9Hz"
+  },
+  {
+    "id": "v05",
+    "text": "Nah, gimana kalau terowongan jalan raya modern harus menembus gunung batu padat berkilo-kilometer? Sekop dan beliung jelas nggak bakal sanggup!",
+    "say": "Nah, gimana kalau terowongan jalan raya modern harus menembus gunung batu padat berkilo-kilometer? Sekop dan beliung jelas nggak bakal sanggup!",
+    "rate": "+13%",
+    "pitch": "+8Hz"
+  },
+  {
+    "id": "v06",
+    "text": "Makanya insinyur pakai mesin bor terowongan raksasa, dengan kepala pemutar penuh roda pemotong baja super keras!",
+    "say": "Makanya insinyur pakai mesin bor terowongan raksasa, dengan kepala pemutar penuh roda pemotong baja super keras!",
+    "rate": "+17%",
+    "pitch": "+12Hz"
+  },
+  {
+    "id": "v07",
+    "text": "Saat kepala bor berputar, 8 silinder hidraulik di belakang mendorong maju beribu-ribu ton, menggerus batu keras jadi serpihan kecil.",
+    "say": "Saat kepala bor berputar, delapan silinder hidraulik di belakang mendorong maju beribu-ribu ton, menggerus batu keras jadi serpihan kecil.",
+    "rate": "+15%",
+    "pitch": "+10Hz"
+  },
+  {
+    "id": "v08",
+    "text": "Biar puing galian nggak menyumbat di depan, serpihan batu ditarik konveyor ulir berputar lalu diangkut keluar pakai sabuk berjalan!",
+    "say": "Biar puing galian nggak menyumbat di depan, serpihan batu ditarik konveyor ulir berputar lalu diangkut keluar pakai sabuk berjalan!",
+    "rate": "+15%",
+    "pitch": "+10Hz"
+  },
+  {
+    "id": "v09",
+    "text": "Di belakang bor, dinding batu bisa longsor kapan saja. Jadi lengan robot langsung memasang segmen beton pracetak sampai mengunci jadi cincin kuat!",
+    "say": "Di belakang bor, dinding batu bisa longsor kapan saja. Jadi lengan robot langsung memasang segmen beton pracetak sampai mengunci jadi cincin kuat!",
+    "rate": "+16%",
+    "pitch": "+11Hz"
+  },
+  {
+    "id": "v10",
+    "text": "Tapi di dalam gunung sering ada air tanah bertekanan. Makanya dinding dilapisi membran kedap air dan pipa drainase di bawah jalan!",
+    "say": "Tapi di dalam gunung sering ada air tanah bertekanan. Makanya dinding dilapisi membran kedap air dan pipa drainase di bawah jalan!",
+    "rate": "+14%",
+    "pitch": "+9Hz"
+  },
+  {
+    "id": "v11",
+    "text": "Terus, gimana sama asap knalpot ribuan mobil biar nggak pengap? Di langit-langit dipasang kipas jet raksasa yang mendorong udara segar keluar!",
+    "say": "Terus, gimana sama asap knalpot ribuan mobil biar nggak pengap? Di langit-langit dipasang kipas jet raksasa yang mendorong udara segar keluar!",
+    "rate": "+16%",
+    "pitch": "+11Hz"
+  },
+  {
+    "id": "v12",
+    "text": "Terakhir, dek jalan diaspal rapi, lampu otomatis menyala, lengkap dengan sensor api dan pintu jalur evakuasi darurat di sisi dinding.",
+    "say": "Terakhir, dek jalan diaspal rapi, lampu otomatis menyala, lengkap dengan sensor api dan pintu jalur evakuasi darurat di sisi dinding.",
+    "rate": "+14%",
+    "pitch": "+9Hz"
+  },
+  {
+    "id": "v13",
+    "text": "Dari gundukan pasir yang gampang ambrol, kombinasi lengkungan, bor raksasa, cincin beton, dan kipas jet bikin terowongan jalan raya di berbagai negara aman dilewati tiap hari!",
+    "say": "Dari gundukan pasir yang gampang ambrol, kombinasi lengkungan, bor raksasa, cincin beton, dan kipas jet bikin terowongan jalan raya di berbagai negara aman dilewati tiap hari!",
+    "rate": "+16%",
+    "pitch": "+11Hz"
+  },
+  {
+    "id": "v14",
+    "text": "Keren banget, kan? Jangan lupa follow dan cek konten seru lainnya di channel ini, ya!",
+    "say": "Keren banget, kan? Jangan lupa follow dan cek konten seru lainnya di channel ini, ya!",
+    "rate": "+16%",
+    "pitch": "+12Hz"
+  }
+]

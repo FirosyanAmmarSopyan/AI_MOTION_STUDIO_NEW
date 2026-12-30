@@ -30,7 +30,7 @@ Kontrak global wajib agar `still.mjs`, `video.mjs`, `events.mjs`, dan `readcheck
 ### B. Gaya `lowpoly-cutaway` (Diorama / Bunker / Kapal Selam / Karakter Orang)
 - **Latar:** gradien langit siang/sore (misal `#7db8e8 → #cfe4f5` atau dramatis `#4b5563 → #1f2937` saat adegan ledakan/bencana/bawah laut).
 - **Lampu + HDRI (Wajib v4.0):** `DirectionalLight` matahari hangat (`#fff4dc`, `1.7–1.9`, bayangan lembut) + `HemisphereLight` langit-tanah (`#b8dcff`, `#5c4632`, `0.55–0.65`) + lampu praktis di dalam ruangan (`PointLight` dengan `decay = 0` di skala mm) + **HDRI lembut (`/core/assets/polyhaven/photo_studio_loft_hall_2k.hdr`, `environmentIntensity: 0.35–0.45`)** agar logam mesin, kaca periskop, dan *chamfer* tetap berkilau realistis!
-- **Post-Processing (`core/three/post.js` — Wajib v4.0):** gunakan `makePost(renderer, scene, camera, W, H, { ssaa: 2, ao: true, aoRadius: 120, aoAmt: 0.72 })` dengan `THREE.NeutralToneMapping`, `bloom.threshold = 1.65`, dan `dof.maxCoc = 0` (wide) / `6..12` (macro *close-up* mekanisme). GTAO wajib untuk menggambar garis celah antar komponen *low-poly* & rongga *cutaway*!
+- **Post-Processing (`core/three/post.js` — Wajib v4.2):** gunakan `makePost(renderer, scene, camera, W, H, { ssaa: 2, ao: true, aoRadius: 120, aoAmt: 0.72 })` dengan `THREE.ACESFilmicToneMapping`, `bloom.threshold = 1.65`, dan `dof.maxCoc = 0` (wide) / `6..12` (macro *close-up* mekanisme). GTAO wajib untuk menggambar garis celah antar komponen *low-poly* & rongga *cutaway*!
 - **Diferensiasi Material PBR:** Jangan jadikan semua objek plastik datar! Pisahkan secara tegas: **logam mesin/cermin/transduser** (`metalness: 0.85–1.0, roughness: 0.03–0.34`), **kaca lensa/tangki/radome** (`MeshPhysicalMaterial`, `transmission: 0.80–0.92, ior: 1.48`), **baja dicat** (`metalness: 0.30–0.55, roughness: 0.38–0.52`), dan **tanah/beton/baju/kulit** (`metalness: 0.0–0.08, roughness: 0.68–0.88`).
 - **Subtitle gaya pendek/vertikal (`1080×1920`):** bila membuat rasio vertikal `9:16`, sesuaikan `<canvas>` dan `renderer.setSize(1080, 1920)` dari awal, lalu lewatkan `--size 1080x1920` ke semua perintah `still.mjs`, `video.mjs`, dan `readcheck.mjs`.
 
@@ -40,6 +40,33 @@ Kontrak global wajib agar `still.mjs`, `video.mjs`, `events.mjs`, dan `readcheck
   - *Exploded Teardown Cutaway* (`teardown`) — cangkang `_front` bergeser terbuka & komponen melayang sepanjang sumbu rakitan.
   - *Color-Coded Focus* (`precise-mechanism`) — subsistem yang sedang dijelaskan menyala dalam aksen, bagian lain meredup netral.
   - *Glass / X-Ray Reveal* (`glass-product` / `security-xray`) — cangkang luar memudar menjadi kaca transparan untuk memperlihatkan bola transduser sonar atau aliran pipa tersembunyi.
+
+### D. Standar Rendering Sinematik & Tekstur Prosedural (v4.2)
+Terapkan teknik berikut secara deterministik agar hasil akhir kaya detail namun tetap cepat di *headless render*:
+- **Tone Mapping & Color Grading:** Gunakan `renderer.toneMapping = THREE.ACESFilmicToneMapping` (`toneMappingExposure: 1.0–1.1`) serta penyesuaian kontras/saturasi ringan di `post.js` (`Color Grading`) tanpa mengorbankan keterbacaan label/caption.
+- **Global Illumination (Aproksimasi) & Pencahayaan:** Padukan **HDRI** (`scene.environment`) + **`HemisphereLight`** (*sky/ground bounce*) + **GTAO (`Ambient Occlusion`)** + **`Directional Shadow`** (`PCFSoftShadowMap`, `shadowMap 2048–4096`).
+- **Emissive Bloom & Depth of Field:** Gunakan `bloom.threshold` tinggi (`1.65–1.95`) agar hanya percikan/api/emissive yang berpendar, dan `dof.maxCoc` pada *close-up* mekanisme/wajah.
+- **PBR Textures & Procedural Noise (`Roughness Map` + `Bump Mapping`):** Buat tekstur prosedural deterministik yang **halus/terinterpolasi** (hindari *per-pixel white noise* dengan `bumpScale` tinggi karena menimbulkan artefak seperti butiran pasir mengambang di jalanan!).
+- **Detailed Geometry & Procedural Instancing:** Pertahankan geometri detail dari Sculta, dan gunakan `THREE.InstancedMesh` untuk elemen berulang (baut, paku keling, ubin, batu, vegetasi, partikel).
+- **Subsurface Scattering & Fresnel Rim:** Gunakan `MeshPhysicalMaterial` (`thickness`, `attenuationColor`, `transmission`, `sheen`/`clearcoat`) untuk kulit, daun, atau plastik tipis, serta rim light / Fresnel untuk memisahkan siluet objek dari latar.
+- **Distance Fog, Volumetric Light & Planar Reflections (Selektif):**
+  - Tambahkan `THREE.Fog` / `THREE.FogExp2` untuk kedalaman atmosfer luar ruangan/bawah laut.
+  - Gunakan *light cone* transparan (`AdditiveBlending`) untuk `Volumetric Light` (*god rays* senter/periskop/jendela).
+  - Gunakan `Reflector` (`three/addons/objects/Reflector.js`) untuk `Planar Reflections` **hanya** pada permukaan air tenang atau lantai mengkilap agar performa render tetap terjaga.
+
+### E. Standar Gaya `howcome-3d` di Blender (v5.0 — WAJIB!)
+Saat membangun adegan dengan **Blender (`BLENDER_EEVEE` / `CYCLES`)** untuk meniru gaya video referensi `HOWCOME`:
+1. **Karakter Lengkap & Ekspresif (DILARANG silinder tanpa wajah/tangan!):**
+   - Wajib memiliki **torso berkerah + lengan 2-ruas (`uarm` → `farm` + tangan) + kaki 2-ruas (`thigh` → `shin` + kaki/sandal jepit)**, kepala halus dengan **mata putih + pupil + alis ber-pivot + hidung + mulut ekspresif (`smile/frown/shock`)**, serta pakaian khas (topi jerami, kaos berkerah, celana pendek, atau hijab/sarung).
+   - Wajib memiliki **pose akting dinamis** per babak (jongkok bekerja di tepi air, menoleh curiga, mulut terbuka kaget, mengacungkan dua jempol *thumbs-up*).
+2. **Air Realistis Bebas Artefak Pasir:**
+   - **DILARANG** memakai `Transmission Weight` tinggi + `Noise` frekuensi tinggi (`Scale > 2`) di EEVEE karena menimbulkan bintik pasir!
+   - Gunakan `Alpha = 0.68–0.78`, `Roughness = 0.04`, riak gelombang halus (`Scale = 1.0–1.4`, `Bump Strength = 0.025`), batu kali dasar terlihat jelas, serta busa/partikel aliran putih lembut.
+3. **Mesin, Pompa, Generator & Filter Detail (Anti-Kotak!):**
+   - **DILARANG** membuat pompa, generator, atau bak filter hanya dari 1–3 `cube()`/`cylinder()` polos!
+   - Setiap mesin wajib memiliki: **bodi utama bersirip pendingin (`array`)**, **flensa sambungan berbaut (`radial`)**, **siku pipa melengkung (`torus` 90°)**, **roda katup/keran berjari-jari**, **penampang *cutaway* dengan komponen bergerak di dalam** (impeler/katup/piringan besi), serta **media filter berupa tumpukan butiran batu/arang/bola bio diskret**.
+4. **Subtitle Bersih `HOWCOME`:**
+   - Gunakan teks putih tebal (`Inter` / `Arial Bold`, `50–54 px`) dengan bayangan lembut di sepertiga bawah-tengah (`2–4 kata` per chunk), **tanpa kotak gelap atau *pill* warna**.
 
 ## 3. Pustaka Efek Visual 3D Deterministik (Agar Proses Dalam Jelas Terlihat)
 

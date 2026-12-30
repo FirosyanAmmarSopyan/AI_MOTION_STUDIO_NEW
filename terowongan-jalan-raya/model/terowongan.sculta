@@ -1,0 +1,23 @@
+# terowongan.sculta — Model Parametrik Terowongan Jalan Raya (Z-up, mm)
+# Terdiri dari: Hero Cartoon Character (4-layer eyes + 4-state mouth + 2-seg limbs),
+# Sand Mound Cutaway, Timber Arch Support, Real TBM (cutterhead + 18 disc cutters +
+# 8 thrust jacks + helical screw auger + conveyor + erector arm + operator cab),
+# Precast Concrete Ring + Keystone, Waterproofing Membrane + Drainage, Jet Fan,
+# Emergency Cross-Passage Door, Highway Road Deck, Portal Arch, Mountain & Cars.
+#
+# Seluruh 97 node diekspor dari sesi Sculta ke ../assets/scene.glb (units("mm"), strict: true).
+units("mm")
+_Z_AX = 265
+
+# --- RINGKASAN KONSTANTA GEOMETRI ---
+# Character: Ground z=0, Waist z=195, Neck z=318, Head center z=398, Helmet top z=515
+# Sand Mound: Plinth z=-56..0, Tunnel arch bore R=132 along X (center z=108), Cutaway y < 0
+# Timber Arch: 4x ribbed timber arches R=162 (center z=175) + footing plates + lagging boards
+# TBM: Shield outer R=264 inner R=240 (center z=265), Cutterhead x=272, 18 disc cutters radial(6)
+#      8 hydraulic thrust cyls + chrome rods, screw auger thread(11,31,42,9), conveyor truss + 10 rollers
+# Precast Ring: pipe(274,240,220) sliced into keystone + 5 segments + back ring
+# Waterproofing: membrane pipe(286,276,620), drain pipes R=22 at y=+-206, z=94
+# Jet Fan: cutaway housing pipe(44,38,136) + 6-blade airfoil rotor at z=423
+# Portal: beveled arch wall x=480, bore R=238, wing walls x=560
+# Mountain: lofted faceted rock Z=0..1020 + snow cap + 3 low-poly pine trees
+# Cars: car_a (red sedan) & car_b (yellow van) + separate dark rubber wheels

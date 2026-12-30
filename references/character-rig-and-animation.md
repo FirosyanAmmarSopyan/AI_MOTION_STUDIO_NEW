@@ -204,3 +204,23 @@ export function poseAt(t, beats, trans = 0.28) {
 ### Kamera Multi-Shot (`SHOTS[]`) & Camera Shake
 - Ganti 1 spline lambat dengan **30–40 shot dinamis** (rata-rata **3–5 detik per shot**), gabungkan *hard cut*, *whip push-in*, *low-angle*, *over-the-shoulder*, dan **wajib minimal 3–5 *close-up* wajah karakter** dengan *faceFill* lembut agar *catchlight*, kelopak, alis, dan mulut kartun terbaca 100% tajam.
 - *Camera Shake:* `(sin(t*53)*0.6 + sin(t*31)*0.4) * amp * exp(-dt * 4.5)` saat petir, auman, lampu padam, atau benturan.
+
+---
+
+## 6. Mode Karakter 2D Stickman Ekspresif (Kurva Bézier + 2-Bone IK + Wajah Kartun Jelas — v4.2)
+
+Ketika user meminta gaya **2D stickman**, **poly 2D cartoon**, atau merasa karakter silinder 3D terlalu kaku seperti robot, ganti rig 3D dengan modul **`src/stickman2d.js`** yang digambar di atas `<canvas id="ov">` (di belakang subtitle kinetik & judul):
+
+1. **Lengan, Kaki & Tulang Belakang Kurva (*Rubber-Hose* + 2-Bone IK):**
+   - Hitung posisi siku/lutut memakai `solveIK2D(root, target, l1, l2, bendDir)` lalu gambar dengan **`quadraticCurveTo`** berujung bulat (`lineCap = 'round'`, *outline* tinta gelap `#141820` + aksen warna lengan/baju opsional).
+   - **Tulang belakang melengkung dinamis:** membungkuk saat menggali/mendorong, melengkung ke belakang saat *anticipation* atau *shock recoil*, dan condong menahan angin.
+   - **Dilarang keras** menggambar garis lurus kaku seperti robot atau hanya bergoyang sinus di tempat!
+2. **Wajah Kartun Vektor Besar & Super Jelas (`drawFace2D`):**
+   - Kepala bulat besar krem-putih (`#fff5e8`) ber-*outline* tinta tebal agar mimik terbaca tajam baik di *wide shot* maupun *close-up*.
+   - **7 Ekspresi Jelas:** `happy` (`^ ^` / senyum lebar), `excited` (mata berbinar + cengir gigi), `curious` (alis miring sebelah + melirik objek + `?`), `worried` (alis naik dalam + mulut bergelombang + keringat), `shock` (mata melebar + mulut O gelap bergigi & lidah + `!`), `effort` (mata menyipit `> <` menahan dorongan/pukulan), `cough` (pipi/mulut terbatuk kipas asap).
+   - **Auto-blink** alami setiap `~3,2 s`, *gaze tracking* ke arah mesin aktif, *cheek blush*, *sweat drop*, dan ikon reaksi komik (`!`, `?`, `💡`, bintang benturan).
+3. **Koreografi `ACTING_BEATS[]` Rapat (≥ 1 Aksi Baru tiap 1,2–2,5 s):**
+   - Wajib pakai **transisi cepat `back(u, 1.85)`**, *squash & stretch* menjaga volume, *weight shift* pinggul/lutut, **dan *follow-through* tertunda** (`head t-0.07`, `hat/hair t-0.11`, `hands t-0.08`).
+   - Pada shot *wide/medium/face close-up*, proyeksikan koordinat dunia 3D `(cx, 0, cz)` lewat `camera` Three.js sehingga ukuran stickman proporsional dengan lingkungan 3D; pada shot *interior cutaway* yang rapat, tampilkan sebagai *presenter* pekerja 2D di sisi kiri-bawah (`x ≈ 215`, di atas zona caption) yang menunjuk & bereaksi ke arah mekanisme tengah!
+4. **Verifikasi *Motion Strip* 4 Frame Berurutan:**
+   - Sebelum render video penuh, wajib render minimal 2 *strip* berisi 4 frame berurutan (`Δt = 0.25 s`, misal aksi menggali & aksi tersentak kaget) lalu inspeksi dengan `read_file` untuk membuktikan gerakan benar-benar luwes antar frame!

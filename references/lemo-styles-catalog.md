@@ -58,8 +58,8 @@ Semua proyek explainer 3D v4.0 **WAJIB** menggunakan `core/three/post.js` dari p
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { makePost } from '/core/three/post.js';
 
-// 1. Renderer & Tone Mapping (Neutral menjaga warna aksen tidak pudar seperti AgX!)
-renderer.toneMapping = THREE.NeutralToneMapping;
+// 1. Renderer & ACES Tone Mapping (sinematik, highlight halus, kontras filmik)
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = true;

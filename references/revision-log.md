@@ -51,6 +51,51 @@
 
 ---
 
+## v4.3 — Dari *Andong Pocong* (Perbaikan Suara Jernih, Tekstur Jalan & Gaya Cel-Shaded)
+- **Kritik User:**
+  1. Suara dubbing terdengar seperti radio pecah dan tidak jelas sama sekali.
+  2. Visual jalanan terlihat seperti butiran pasir mengambang.
+  3. Ganti gaya 3D dari tampilan gelap-polos sebelumnya ke gaya lain yang lebih tajam & menarik.
+- **Akar Masalah:**
+  1. Fungsi `compress()` di `mix.py` melakukan *sample-by-sample waveshaping* (tanpa *envelope smoothing*), sehingga memotong puncak gelombang tiap sampel dan menimbulkan distorsi berat.
+  2. `makeNoiseTexture` memakai *per-pixel white noise* dengan `bumpScale` besar dan `repeat` tinggi, menyebabkan *aliasing* seperti butiran pasir di permukaan jalan.
+  3. Pencahayaan terlalu gelap tanpa *cel-shading* / *ink outline* membuat siluet & detail model sulit dibaca.
+- **Aturan Baru yang Ditambahkan:**
+  - **DILARANG** memakai *sample-by-sample waveshaping* untuk kompresi vokal; gunakan *envelope-smoothed RMS compressor* atau normalisasi bersih (`0.85`) + HP 80 Hz + `-ar 48000` di `ffmpeg`.
+  - **DILARANG** memakai *per-pixel white noise* untuk `bumpMap`/`roughnessMap` jalanan; gunakan tekstur berinterpolasi halus (`CanvasTexture` dari grid rendah yang diperhalus) agar bebas bintik pasir.
+  - Untuk cerita folklor/horor bergaya kuat, utamakan **Stylized Cel-Shaded 3D (`MeshToonMaterial` + *gradientMap* + *ink outline*)** atau gaya Lemo spesifik agar detail siluet dan suasana tetap tajam.
+
+---
+
+## v5.0 — Dari *Kolam Pancing* (Blender) vs Referensi `HOWCOME` (`XRyDzeUO6s0`)
+- **Kritik User:**
+  1. Orang/karakter masih jelek (postur, pergerakan, dan mimik wajah tidak tepat/tidak ada).
+  2. Air terlihat seperti pasir dan tidak realistis.
+  3. Mesin dan objek lain hanya kotak-kotak polos (misal bak filter & pompa kurang detail, seharusnya seperti generator/pompa berflensa, bersirip, berpipa belokan, dan bermedia nyata).
+  4. Ubah skill agar **setiap video yang dibuat** hasilnya meniru gaya `HOWCOME` (`XRyDzeUO6s0`).
+- **Akar Masalah:**
+  1. Skrip Blender membuat karakter dari 3 silinder + bola tanpa wajah, tanpa lengan/tangan/sandal, dan tanpa pose akting.
+  2. `Transmission Weight = 0.68` + `Noise Scale = 6.0` di Blender EEVEE menimbulkan *screen-space refraction grain* seperti pasir pada air.
+  3. Bak filter & pompa dimodelkan dengan `cube()` dan `cylinder()` polos tanpa flensa baut, sirip pendingin, siku pipa, roda katup, atau butiran media filter nyata.
+- **Aturan Baru yang Ditambahkan (Standar Wajib `howcome-3d`):**
+  - **Karakter `HOWCOME`:** Wajib pakai lengan 2-ruas + tangan, kaki 2-ruas + sandal jepit, wajah lengkap (mata putih, pupil, alis ber-pivot, hidung, mulut ekspresif `smile/frown/shock`), topi/hijab/sarung, dan **pose akting nyata** (jongkok bekerja, lap keringat, kaget mulut terbuka, *thumbs-up*).
+  - **Air Realistis Bersih:** DILARANG memakai `Transmission` + *high-frequency noise* di EEVEE; gunakan `Alpha 0.68–0.78`, `Roughness 0.04`, *low-frequency wave normal* (`Scale 1.0–1.5`, `Strength 0.025`), dasar berbatu kali terlihat jelas, serta busa/aliran partikel putih.
+  - **Mesin & Objek Detail (Anti-Kotak!):** Setiap pompa/generator/katup wajib punya sirip pendingin (`array`), flensa berbaut (`radial`), siku pipa 90°, roda katup, penampang *cutaway* dengan komponen dalam bergerak, dan media filter berupa butiran batu/arang/bio-ball diskret (bukan balok polos!).
+
+---
+
+## v5.1 — Dari *Pompa Hidram v2* (Kerimbunan Vegetasi Tropis, Akting Akhir Luwes & Kontras Cahaya)
+- **Kritik User:**
+  1. *Color grading*, refleksi pencahayaan, dan ketajaman bentuk struktur masih kurang menonjol/terlihat datar.
+  2. Gerakan manusia kurang luwes dan di bagian terakhir hanya diam mematung seperti robot.
+  3. Lingkungan sekitar terlalu sepi dan pohonnya sedikit—butuh tumbuhan tropis beragam yang sangat realistis.
+- **Aturan Baru yang Ditambahkan:**
+  - **Vegetasi Tropis Padat & Realistis (Shared-Mesh Instancing):** Wajib hadirkan variasi tanaman nyata—pelepah kelapa berdaun menyirip (*pinnate leaflets*), pohon pisang/keladi berdaun lebar melengkung berbatang semu, pakis (*ferns*) berbatang lengkung + helai menyirip ramping (bukan quad mengambang!), pohon rindang bercabang + kanopi subdiv-3 organik, 400+ rumpun rumput + bunga liar tepi tangga, bukit hutan latar, serta ***exclusion zone*** di sekitar alas mesin/pompa agar daun tidak menembus objek utama.
+  - **Kontras Pencahayaan, Serat Kayu Alami & Refleksi Tajam:** Hindari ambient terlalu terang yang mencuci bayangan dan hindari `ShaderNodeTexWave` berdistorsi tinggi pada dinding kayu (menimbulkan pola zig-zag kartun—gunakan *stretched* `ShaderNodeTexNoise` untuk serat kayu asli + panel belakang solid anti celah!). Gunakan matahari kuat bersudut sempit (`angle ≤ 1.0°`) untuk bayangan dedaunan tajam, `AgX - High Contrast`, dan diferensiasi kilau (`Coat`/`Metallic`/`Roughness`) pada air, logam, batu basah, dan kayu.
+  - **Anti-Patung & Komposisi Bersih di Semua Babak (Khususnya Penutup):** Karakter **DILARANG** diam kaku di adegan akhir; wajib lakukan aksi hidup (memegang cangkir kopi mengepul dengan **kompensasi rotasi prop** agar selalu tegak vertikal, melambai dengan lengan membuka ke samping agar tidak menutupi wajah, tersenyum hangat, jempol mantap, geser berat badan, kedip, dan *torso twist*) dengan framing teras/latar terbuka yang menampilkan hasil kerja sistem (keran mengalir di jendela).
+
+---
+
 ## v4.0 — Dari Proyek *Kapal Selam* (Realisme Mekanisme Sculta, Cutaway/Teardown Nyata, & Integrasi Katalog Gaya Lemo-Opuscar)
 - **Kritik User:**
   1. Ballast tank tidak terlihat dan mekanismenya tidak seperti nyata.
@@ -81,3 +126,13 @@
   - **Layar & Narasi Bersih (v4.1):** **DILARANG** menampilkan teks *"Model Ilustrasi 3D"*, *"Sculta"*, *"Lemo"*, *"Lemo-Opuscar"*, *"Three.js"*, *"LemoLab"*, maupun *"Opus 5.5"* pada kartu judul, badge, poster, thumbnail, *end card*, maupun di naskah suara `lines.json`. Catatan teknis & status ilustrasi cukup disimpan di **`FACTS.md`** dan **`CREDITS`**.
   - **Penutup CTA Channel:** Tutup narasi dan *end card* secara hangat & singkat dengan ajakan **follow dan cek konten lainnya di channel ini** (`narrative-playbook.md` Bagian 5, `styles-and-threejs-guide.md` Bagian 4).
   - **Perluas Grep Check Tahap 8:** Periksa `src/`, `lines.json`, dan `index.html` agar bersih dari `LemoLab`, `Opus 5.5`, `Sculta`, `Lemo-Opuscar`, dan `Model Ilustrasi`.
+
+---
+
+## v4.2 — Dari Revisi *Terowongan Jalan Raya* (2D Stickman Ekspresif + Kurva Bézier 2-Bone IK + Anti Idle Robotik)
+- **Kritik User:** Gerak karakter 3D masih terasa kaku seperti robot dengan terlalu banyak *idle* monoton; user meminta objek orang diubah menjadi **2D stickman** yang luwes namun **mimik wajah tetap sangat jelas terlihat**.
+- **Akar Masalah:** Pose karakter terlalu jarang berubah dan masih bertumpu pada `Math.sin(t)` repetitif, tulang lengan/kaki berupa silinder kaku tanpa 2-bone IK maupun lengkungan *squash-stretch* tulang belakang, dan tidak ada inspeksi *motion strip* beberapa frame berurutan sebelum render penuh.
+- **Aturan Baru yang Ditambahkan:**
+  - **Mode Karakter 2D Stickman Ekspresif (`references/character-rig-and-animation.md` Bagian 6):** gunakan modul `src/stickman2d.js` (lengan/kaki & tulang belakang kurva **Quadratic Bézier** dengan **2-bone IK**, *squash & stretch*, *follow-through* tertunda `head t-0.07`, `hat/hair t-0.11`, `hands t-0.08`, properti 2D di tangan IK, dan **wajah kartun vektor besar super-jelas** — mata 4 lapisan + *blink* + `^ ^` + `> <`, alis Bézier, mulut multi-state + gigi/lidah, *blush*, *sweat drop*, ikon `?`/`!`/`💡`).
+  - **Koreografi `ACTING_BEATS[]` Rapat (Anti Idle Robotik):** wajib **≥ 1 beat aksi baru tiap 1,2–2,5 detik** sepanjang video (hop, condong, menggali, tersentak mundur, mengelap keringat, menarik tuas, menunjuk, bersorak, melambai) — **bukan** pose diam bergoyang sinus!
+  - **Inspeksi *Motion Strip* 4 Frame Berurutan:** sebelum render penuh, wajib buat *strip* 4 frame berurutan (misal menggali & tersentak kaget) untuk memverifikasi keluwesan sendi secara nyata.

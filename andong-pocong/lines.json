@@ -1,0 +1,86 @@
+[
+  {
+    "id": "v01",
+    "text": "Tengah malam di sebuah jalan pedesaan Jawa, kabut tebal turun menyelimuti pepohonan dan tanah berlumpur.",
+    "say": "Tengah malam di sebuah jalan pedesaan Jawa, kabut tebal turun menyelimuti pepohonan dan tanah berlumpur.",
+    "rate": "+6%",
+    "pitch": "+0Hz"
+  },
+  {
+    "id": "v02",
+    "text": "Seorang pemuda berjalan pulang sendirian, hanya ditemani cahaya redup lampu minyak di pinggir jalan.",
+    "say": "Seorang pemuda berjalan pulang sendirian, hanya ditemani cahaya redup lampu minyak di pinggir jalan.",
+    "rate": "+7%",
+    "pitch": "+1Hz"
+  },
+  {
+    "id": "v03",
+    "text": "Tiba-tiba, dari balik kabut terdengar derap kaki kuda dan gemerincing lonceng andong tua yang mendekat.",
+    "say": "Tiba-tiba, dari balik kabut terdengar derap kaki kuda dan gemerincing lonceng andong tua yang mendekat.",
+    "rate": "+10%",
+    "pitch": "+3Hz"
+  },
+  {
+    "id": "v04",
+    "text": "Anehnya, saat andong kayu lapuk itu melintas pelan, rodanya berputar tetapi tidak meninggalkan satu pun jejak di lumpur!",
+    "say": "Anehnya, saat andong kayu lapuk itu melintas pelan, rodanya berputar tetapi tidak meninggalkan satu pun jejak di lumpur!",
+    "rate": "+12%",
+    "pitch": "+5Hz"
+  },
+  {
+    "id": "v05",
+    "text": "Andong itu berhenti tepat di bawah pohon beringin besar. Lentera minyaknya bergoyang sendiri tanpa ada angin.",
+    "say": "Andong itu berhenti tepat di bawah pohon beringin besar. Lentera minyaknya bergoyang sendiri tanpa ada angin.",
+    "rate": "+5%",
+    "pitch": "-1Hz"
+  },
+  {
+    "id": "v06",
+    "text": "Pemuda itu memberanikan diri mendekat, tepat saat kain hitam penutup ruang penumpang perlahan tersingkap.",
+    "say": "Pemuda itu memberanikan diri mendekat, tepat saat kain hitam penutup ruang penumpang perlahan tersingkap.",
+    "rate": "+4%",
+    "pitch": "-2Hz"
+  },
+  {
+    "id": "v07",
+    "text": "Darahnya berdesir! Di dalam ruang sempit itu duduk beberapa pocong berkafan kusam, sementara kusirnya tidak memiliki wajah.",
+    "say": "Darahnya berdesir! Di dalam ruang sempit itu duduk beberapa pocong berkafan kusam, sementara kusirnya tidak memiliki wajah.",
+    "rate": "+14%",
+    "pitch": "+6Hz"
+  },
+  {
+    "id": "v08",
+    "text": "Setiap satu putaran penuh roda kayu, satu ikatan simpul kain kafan di kepala penumpang terlepas dengan sendirinya.",
+    "say": "Setiap satu putaran penuh roda kayu, satu ikatan simpul kain kafan di kepala penumpang terlepas dengan sendirinya.",
+    "rate": "+8%",
+    "pitch": "+2Hz"
+  },
+  {
+    "id": "v09",
+    "text": "Andong tua itu ternyata kendaraan gaib yang mengangkut arwah menuju gerbang pemakaman tua di ujung desa.",
+    "say": "Andong tua itu ternyata kendaraan gaib yang mengangkut arwah menuju gerbang pemakaman tua di ujung desa.",
+    "rate": "+7%",
+    "pitch": "+1Hz"
+  },
+  {
+    "id": "v10",
+    "text": "Begitu memasuki gerbang batu berlumut, andong dan kudanya lenyap ditelan kabut, hanya menyisakan sebuah lonceng berkarat.",
+    "say": "Begitu memasuki gerbang batu berlumut, andong dan kudanya lenyap ditelan kabut, hanya menyisakan sebuah lonceng berkarat.",
+    "rate": "+6%",
+    "pitch": "+0Hz"
+  },
+  {
+    "id": "v11",
+    "text": "Namun saat pemuda itu memungut loncengnya, suara derap kaki kuda kembali terdengar... tepat di belakang punggungnya!",
+    "say": "Namun saat pemuda itu memungut loncengnya, suara derap kaki kuda kembali terdengar... tepat di belakang punggungnya!",
+    "rate": "+13%",
+    "pitch": "+5Hz"
+  },
+  {
+    "id": "v12",
+    "text": "Berani jalan sendirian tengah malam? Jangan lupa follow dan cek cerita misteri lainnya di channel ini!",
+    "say": "Berani jalan sendirian tengah malam? Jangan lupa follow dan cek cerita misteri lainnya di channel ini!",
+    "rate": "+12%",
+    "pitch": "+6Hz"
+  }
+]
